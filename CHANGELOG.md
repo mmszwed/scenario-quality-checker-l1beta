@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — Wersja 0.1.0
+
+- Task 14 — Mateusz Szwed przygotował wersję Sprintu 1 z trzema analizami przez REST API, paczką JAR, Javadoc i diagramem UML. Instrukcja demo obejmuje pusty i zagnieżdżony scenariusz. [Issue #15](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/15)
+
 ## 2026-11-28 — Dokumentacja Sprintu 1
 
 - Task 13 — Michał Kaczor uzupełnił `README.md` o wymagania, budowanie, testowanie, uruchomienie, notację scenariuszy, przykład „Dodanie książki” z wynikiem API, opis logowania oraz linki do CI i dokumentacji. Scenariusz z przykładu zapisano w `docs/examples/dodanie-ksiazki.json`. [Issue #14](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/14)

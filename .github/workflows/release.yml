@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Java CI for the selected commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow java-ci.yml \
+            --branch main --commit "$GITHUB_SHA" --event push --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ -z "$run_id" ]]; then
+            echo "::error::Wait for a successful Java CI run on this main commit, then run Release again."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Read release version
+        id: version
+        run: |
+          version=$(python3 -c 'from xml.etree import ElementTree; print(ElementTree.parse("pom.xml").getroot().findtext("{*}version", "").strip())')
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Set a release version such as 0.1.0 in pom.xml."
+            exit 1
+          fi
+          echo "tag=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test the release
+        run: mvn -B clean verify
+
+      - name: Publish tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.tag }}
+        run: |
+          jar="target/scenario-quality-checker-$VERSION.jar"
+          test -s "$jar"
+          git push origin "$GITHUB_SHA:refs/tags/$VERSION"
+          release_url=$(gh release create "$VERSION" "$jar" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "$VERSION" --generate-notes)
+          printf '[Release %s](%s)\n' "$VERSION" "$release_url" >> "$GITHUB_STEP_SUMMARY"
