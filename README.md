@@ -17,7 +17,7 @@ Sprint 1 dostarcza REST API z trzema analizami: liczbą kroków, liczbą kroków
 mvn clean verify
 ```
 
-Polecenie uruchamia testy i buduje wykonywalny JAR w `target/scenario-quality-checker-0.1.0-SNAPSHOT.jar`. Samo uruchomienie testów: `mvn test`.
+Polecenie uruchamia testy i buduje wykonywalny JAR w `target/scenario-quality-checker-0.1.0.jar`. Samo uruchomienie testów: `mvn test`.
 
 ## Uruchomienie
 
@@ -28,7 +28,7 @@ mvn spring-boot:run
 albo zbudowanym JAR-em:
 
 ```sh
-java -jar target/scenario-quality-checker-0.1.0-SNAPSHOT.jar
+java -jar target/scenario-quality-checker-0.1.0.jar
 ```
 
 Aplikacja nasłuchuje na porcie `8080`. Sprawdzenie, czy działa:
@@ -38,6 +38,12 @@ curl http://localhost:8080/api/health
 ```
 
 Oczekiwana odpowiedź: `{"status":"UP"}`.
+
+Gotowy przebieg prezentacji znajdziesz w [instrukcji demo Sprintu 1](docs/demo-sprint-1.md).
+
+## Publikacja wydania
+
+Po scaleniu zmian poczekaj na zielony przebieg **Java CI** dla commita na `main`. Następnie wybierz **Actions → Release → Run workflow**, zostaw branch `main` i kliknij **Run workflow**. Workflow pobierze wersję z `pom.xml`, zbuduje JAR, utworzy tag o tej samej nazwie i opublikuje paczkę w [Releases](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases).
 
 ## Notacja scenariuszy
 
@@ -152,7 +158,7 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--logging.level.pl.sqc=DEBUG
 albo dla gotowego JAR-a:
 
 ```sh
-java -jar target/scenario-quality-checker-0.1.0-SNAPSHOT.jar --logging.level.pl.sqc=DEBUG
+java -jar target/scenario-quality-checker-0.1.0.jar --logging.level.pl.sqc=DEBUG
 ```
 
 ## Dokumentacja i CI
