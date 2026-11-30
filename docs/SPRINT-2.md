@@ -2,14 +2,16 @@
 
 **Zespół:** 4 osoby. **Cel:** dokończyć pozostałe funkcje produktu, udostępnić GUI i oddać przetestowaną wersję `0.2.0`.
 
-**14 tasków, orientacyjnie 44 h.** To plan przyszłego sprintu: zadania pozostają do rozpoczęcia po review Sprintu 1 i przejściu przez Product Backlog. Daty i wykonawców ustalimy wtedy, z uwzględnieniem zaległości i retrospektywy. Milestone Sprint 2 porządkuje plan, nie oznacza rozpoczęcia prac.
+**14 tasków, orientacyjnie 44 h.** Szczegóły podziału pracy po 11 h na osobę są w materiałach z planningu. Termin końcowy i akcje z retrospektywy pozostają do ustalenia.
+
+[Materiały na planning 30 listopada](SPRINT-2-PLANNING.md) · [Szkic retrospektywy Sprintu 1](RETRO-SPRINT-1.md)
 
 ## Funkcje i BV
 
 - Ze Sprintu 1 pozostają API i trzy analizy: łącznie 4 BV po ich rzeczywistym odbiorze.
 - Sprint 2 dodaje eksport tekstowy (1,5 BV), ograniczanie głębokości (1 BV) oraz GUI (BV do zatwierdzenia przez prowadzącego).
 - Znane BV całej aplikacji wynosi **6,5**. Najwyższy próg dla 4 osób w Sprincie 2 to **7 BV**, więc brakuje minimum **0,5 BV**.
-- Task 17 i 27 wymagają zapisania decyzji prowadzącego o zakresie i BV GUI albo innej zaakceptowanej pozycji. Task 18 zawiera konkretny zakres prostego GUI, który trzeba dostosować do tej decyzji.
+- Task 18 określa zakres GUI do wdrożenia jako statyczną stronę obsługiwaną przez Spring Boot. Task 17 i 27 śledzą osobno BV GUI albo innej zaakceptowanej pozycji.
 - Nie liczymy tych samych funkcji dwukrotnie: rozwinięcie REST nie daje nowego 1 BV, a testy, dokumentacja i zadania organizacyjne nie dodają BV.
 
 Tabela prowadzącego ocenia cały przyrost produktu: próg 7 BV odnosimy do końcowej aplikacji, włącznie z zachowanymi funkcjami Sprintu 1. GUI nadal ma w Excelu zapis „Do późniejszej negocjacji”. Bez decyzji właściciela produktu nie deklarujemy pokrycia ostatnich 30 pkt za próg 7 BV.
@@ -84,4 +86,4 @@ Dla 4 osób tabela nie daje dodatkowych punktów za diagram sekwencji (8.2), 25 
 
 ## GitHub
 
-[Tablica projektu](https://github.com/users/mmszwed/projects/4/views/1) · [Milestone Sprint 2](https://github.com/mmszwed/scenario-quality-checker-l1beta/milestone/2). Issues Sprintu 2 pozostają nierozpoczęte; nie zmieniamy wykonawców ani zakresu Sprintu 1. Przed rozpoczęciem Sprintu 2 trzeba ponownie przejrzeć backlog, zaległości i dostępność zespołu. Daty przyszłego sprintu nie wynikają z dostarczonych materiałów.
+[Tablica projektu](https://github.com/users/mmszwed/projects/4/views/1) · [Milestone Sprint 2](https://github.com/mmszwed/scenario-quality-checker-l1beta/milestone/2).
