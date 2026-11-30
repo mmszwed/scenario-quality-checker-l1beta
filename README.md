@@ -142,6 +142,38 @@ Zasady wejścia:
 - Pominięte lub równe `null` listy `actors`, `steps` i `subSteps` są traktowane jako puste.
 - Niepoprawne dane JSON zwracają HTTP 400. Odpowiedź nie zawiera opisu przyczyny, ta jest widoczna w logach `DEBUG` (zob. sekcja Logowanie).
 
+## Eksport scenariusza do tekstu z numeracją
+
+Endpoint `POST /api/scenarios/export` przyjmuje ten sam JSON co analiza i zwraca scenariusz jako zwykły tekst (`text/plain`, UTF-8). Kroki są numerowane od 1 na każdym poziomie, z kropką na końcu, a kroki podrzędne zachowują numer rodzica, np. `4.3.`. Każdy poziom zagnieżdżenia ma dodatkowe wcięcie o dwie spacje. Kolejność i tekst kroków się nie zmieniają.
+
+```sh
+curl -X POST http://localhost:8080/api/scenarios/export   -H 'Content-Type: application/json'   --data @docs/examples/dodanie-ksiazki.json
+```
+
+Odpowiedź HTTP 200:
+
+```
+Tytuł: Dodanie książki
+Aktorzy: Bibliotekarz
+Aktor systemowy: System
+
+1. Bibliotekarz wybiera opcje dodania nowej pozycji książkowej
+2. Wyświetla się formularz.
+3. Bibliotekarz podaje dane książki.
+4. IF: Bibliotekarz pragnie dodać egzemplarze książki
+  4.1. Bibliotekarz wybiera opcję definiowania egzemplarzy
+  4.2. System prezentuje zdefiniowane egzemplarze
+  4.3. FOR EACH egzemplarz:
+    4.3.1. Bibliotekarz wybiera opcję dodania egzemplarza
+    4.3.2. System prosi o podanie danych egzemplarza
+    4.3.3. Bibliotekarz podaje dane egzemplarza i zatwierdza.
+    4.3.4. System informuje o poprawnym dodaniu egzemplarza i prezentuje zaktualizowaną listę egzemplarzy.
+5. Bibliotekarz zatwierdza dodanie książki.
+6. System informuje o poprawnym dodaniu książki.
+```
+
+Scenariusz bez kroków daje sam nagłówek. Niepoprawne dane zwracają HTTP 400, tak jak przy analizie.
+
 ## Logowanie
 
 Aplikacja loguje przez SLF4J (Logback). Domyślny poziom dla pakietu `pl.sqc` to `INFO`, ustawiony w `src/main/resources/application.properties`.
