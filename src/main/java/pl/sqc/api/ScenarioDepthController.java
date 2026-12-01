@@ -1,8 +1,14 @@
 package pl.sqc.api;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import pl.sqc.model.Scenario;
 import pl.sqc.service.ScenarioDepthLimiter;
+import tools.jackson.databind.JsonNode;
 
 @RestController
 @RequestMapping("/api/scenarios")
@@ -14,14 +20,20 @@ public class ScenarioDepthController {
         this.depthLimiter = depthLimiter;
     }
 
-    @PostMapping("/depth-limit")
+    @PostMapping(
+            value = "/depth-limit",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
     public ResponseEntity<Scenario> limitDepth(
-            @RequestBody Scenario scenario,
+            @RequestBody JsonNode body,
             @RequestParam int maxDepth) {
 
         if (maxDepth < 1) {
             return ResponseEntity.badRequest().build();
         }
+
+        Scenario scenario = ScenarioRequestMapper.toScenario(body);
 
         return ResponseEntity.ok(
                 depthLimiter.limitDepth(scenario, maxDepth)

@@ -118,5 +118,25 @@ class ScenarioDepthIntegrationTest {
                         .content(SCENARIO_JSON))
                 .andExpect(status().isBadRequest());
     }
+
+
+    @Test
+    void shouldReturnBadRequestForEmptyScenarioTitle() throws Exception {
+        String invalidScenario = """
+                {
+                  "title": "",
+                  "actors": ["User"],
+                  "systemActor": "System",
+                  "steps": []
+                }
+                """;
+
+        mockMvc.perform(post("/api/scenarios/depth-limit")
+                        .param("maxDepth", "2")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(invalidScenario))
+                .andExpect(status().isBadRequest());
+    }
+
 }
 
