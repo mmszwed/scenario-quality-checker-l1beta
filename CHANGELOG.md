@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 - Implementacja Sprintu 2
+
+- Task 15 - Patryk Czupak dodał `NumberedTextExporter`, wizytatora eksportującego scenariusz do tekstu z numeracją kroków (np. `4.3.`) na każdym poziomie zagnieżdżenia, oraz endpoint `POST /api/scenarios/export` zwracający `text/plain`. Dodano testy: pusty scenariusz, jeden poziom, cztery poziomy zagnieżdżenia i wywołanie REST, a w README przykład eksportu. [Issue #16](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/16)
+
 ## 2026-11-30 - Review Sprintu 1 i planowanie Sprintu 2
 
 - Task 27 - Mateusz Szwed przeprowadził z zespołem review Sprintu 1, omówił napotkane problemy i zaplanował Sprint 2: uporządkował backlog, przypisał zadania i estymaty oraz odnotował brakujące BV do progu 7. [Issue #28](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/28), [PR #44](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/44)
