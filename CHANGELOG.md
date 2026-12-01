@@ -2,6 +2,8 @@
 
 ## 2026-12-01 - Implementacja Sprintu 2
 
+- Task 17 — Mateusz Szwed rozpisał układ GUI, integrację ze Spring Boot i kryteria odbioru. [Zakres GUI](docs/gui-scope.md) · [Issue #18](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/18)
+
 - Task 16 - Julia Wnukiewicz dodała `ScenarioDepthLimiter`, który tworzy kopię scenariusza z ograniczoną głębokością zagnieżdżenia bez modyfikowania oryginalnego obiektu. Udostępniono funkcjonalność przez endpoint REST `POST /api/scenarios/depth-limit` z parametrem `maxDepth`. Dodano testy jednostkowe i integracyjne obejmujące poziomy 1, 2 i 3, głębokość większą od drzewa, wartości niepoprawne oraz niezależność kopii. Wszystkie 87 testów przechodzi poprawnie. [Issue #17](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/17)
 
 ## 2026-11-30 - Implementacja Sprintu 2
