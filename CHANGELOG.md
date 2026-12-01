@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 - Implementacja Sprintu 2
+
+- Task 16 - Julia Wnukiewicz dodała `ScenarioDepthLimiter`, który tworzy kopię scenariusza z ograniczoną głębokością zagnieżdżenia bez modyfikowania oryginalnego obiektu. Udostępniono funkcjonalność przez endpoint REST `POST /api/scenarios/depth-limit` z parametrem `maxDepth`. Dodano testy jednostkowe i integracyjne obejmujące poziomy 1, 2 i 3, głębokość większą od drzewa, wartości niepoprawne oraz niezależność kopii. Wszystkie 87 testów przechodzi poprawnie. [Issue #17](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/17)
+
 ## 2026-11-30 - Implementacja Sprintu 2
 
 - Task 15 - Patryk Czupak dodał `NumberedTextExporter`, wizytatora eksportującego scenariusz do tekstu z numeracją kroków (np. `4.3.`) na każdym poziomie zagnieżdżenia, oraz endpoint `POST /api/scenarios/export` zwracający `text/plain`. Dodano testy: pusty scenariusz, jeden poziom, cztery poziomy zagnieżdżenia i wywołanie REST, a w README przykład eksportu. [Issue #16](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/16)
