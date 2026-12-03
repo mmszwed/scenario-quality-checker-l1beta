@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scenario Quality Checker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel editor" aria-labelledby="brand-title">
+        <div class="panel-head">
+          <div>
+            <h1 id="brand-title" class="brand">Scenario Quality Checker</h1>
+            <p class="muted">Scenariusz w formacie JSON</p>
+          </div>
+          <button type="button" id="load-example" class="btn btn-ghost">
+            Wczytaj przykład
+          </button>
+        </div>
+
+        <label class="visually-hidden" for="scenario-input"
+          >Scenariusz w formacie JSON</label
+        >
+        <textarea id="scenario-input" spellcheck="false"></textarea>
+
+        <div class="actions">
+          <button type="button" id="analyze" class="btn btn-primary">
+            Analizuj
+          </button>
+        </div>
+
+        <div class="messages">
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <p id="error" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="results-title">
+        <h2 id="results-title">Wyniki</h2>
+
+        <div class="counters">
+          <div class="counter">
+            <span class="counter-label">Kroki łącznie</span>
+            <strong id="step-count">-</strong>
+          </div>
+          <div class="counter">
+            <span class="counter-label">Kroki ze słowem kluczowym</span>
+            <strong id="keyword-count">-</strong>
+          </div>
+        </div>
+
+        <div class="section grow">
+          <h3>Kroki bez aktora</h3>
+          <div class="scroll">
+            <ul id="missing-list" class="step-list"></ul>
+            <p id="missing-empty" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Eksport tekstu</h3>
+            <div class="actions">
+              <button type="button" id="export" class="btn">
+                Eksportuj tekst
+              </button>
+              <button
+                type="button"
+                id="copy-export"
+                class="btn btn-ghost"
+                data-copy
+                disabled
+              >
+                Kopiuj
+              </button>
+            </div>
+          </div>
+          <pre id="export-output" class="output">
+Tu pojawi się tekst z numeracją.</pre
+          >
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3>Ograniczenie głębokości</h3>
+            <button
+              type="button"
+              id="copy-depth"
+              class="btn btn-ghost"
+              data-copy
+              disabled
+            >
+              Kopiuj JSON
+            </button>
+          </div>
+          <div class="depth-row">
+            <label for="max-depth">Maksymalna głębokość</label>
+            <input id="max-depth" type="number" min="1" value="1" />
+            <button type="button" id="limit-depth" class="btn">
+              Ogranicz głębokość
+            </button>
+          </div>
+          <pre id="depth-output" class="output">
+Tu pojawi się uproszczony JSON.</pre
+          >
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

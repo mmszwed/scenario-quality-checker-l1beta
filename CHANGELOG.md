@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 - Implementacja Sprintu 2
+
+- Task 18 — Michał Kaczor dodał prosty interfejs użytkownika w `src/main/resources/static/` (HTML, CSS i JavaScript bez buildu), serwowany pod `/` z tego samego JAR-a. Ekran obsługuje wczytanie przykładu „Dodanie książki”, analizę z licznikami i listą kroków bez aktora, eksport tekstu z kopiowaniem, ograniczanie głębokości z kopiowaniem JSON oraz komunikaty o błędach bez utraty treści edytora. [Issue #19](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/19)
+
 ## 2026-12-01 - Implementacja Sprintu 2
 
 - Task 17 — Mateusz Szwed rozpisał układ GUI, integrację ze Spring Boot i kryteria odbioru. [Zakres GUI](docs/gui-scope.md) · [Issue #18](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/18)
