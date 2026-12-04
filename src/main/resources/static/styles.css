@@ -303,41 +303,25 @@ input[type="number"] {
   margin-left: auto;
 }
 
-/* Desktop: cały interfejs mieści się w jednym viewporcie, przewijają się tylko listy i wyjścia. */
+/* Desktop: dwie kolumny. Na niskim oknie strona przewija się normalnie, a listy mają własne przewijanie i minimalną wysokość. */
 @media (min-width: 900px) {
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-  }
-
   .layout {
-    flex: 1 1 0;
-    min-height: 0;
-    width: 100%;
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 
   .panel {
     display: flex;
     flex-direction: column;
-    min-height: 0;
-    overflow: hidden;
   }
 
   .editor textarea {
-    flex: 1 1 0;
-    min-height: 0;
-    resize: none;
+    min-height: 60vh;
   }
 
-  .results .section.grow {
-    flex: 1 1 0;
+  .scroll {
+    min-height: 120px;
+    max-height: 35vh;
   }
 }
 
