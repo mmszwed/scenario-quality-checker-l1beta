@@ -144,13 +144,15 @@ Zasady wejścia:
 
 ## Eksport scenariusza do tekstu z numeracją
 
-Endpoint `POST /api/scenarios/export` przyjmuje ten sam JSON co analiza i zwraca scenariusz jako zwykły tekst (`text/plain`, UTF-8). Kroki są numerowane od 1 na każdym poziomie, z kropką na końcu, a kroki podrzędne zachowują numer rodzica, np. `4.3.`. Każdy poziom zagnieżdżenia ma dodatkowe wcięcie o dwie spacje. Kolejność i tekst kroków się nie zmieniają.
+Endpoint `POST /api/scenarios/export` przyjmuje ten sam JSON co analiza i zwraca odpowiedź JSON (`application/json`) z polem `text`. Pole zawiera scenariusz jako tekst z numeracją: kroki są numerowane od 1 na każdym poziomie, z kropką na końcu, a kroki podrzędne zachowują numer rodzica, np. `4.3.`. Każdy poziom zagnieżdżenia ma dodatkowe wcięcie o dwie spacje. Kolejność i tekst kroków się nie zmieniają.
 
 ```sh
-curl -X POST http://localhost:8080/api/scenarios/export   -H 'Content-Type: application/json'   --data @docs/examples/dodanie-ksiazki.json
+curl -X POST http://localhost:8080/api/scenarios/export \
+  -H 'Content-Type: application/json' \
+  --data @docs/examples/dodanie-ksiazki.json
 ```
 
-Odpowiedź HTTP 200:
+Odpowiedź HTTP 200 (pole `text` w formie czytelnej, np. po `jq -r .text`):
 
 ```
 Tytuł: Dodanie książki
@@ -173,6 +175,18 @@ Aktor systemowy: System
 ```
 
 Scenariusz bez kroków daje sam nagłówek. Niepoprawne dane zwracają HTTP 400, tak jak przy analizie.
+
+## Ograniczenie głębokości scenariusza
+
+Endpoint `POST /api/scenarios/depth-limit?maxDepth=N` przyjmuje scenariusz w JSON i zwraca jego uproszczoną kopię, w której kroki na poziomie `N` nie mają podscenariuszy. Oryginał się nie zmienia. `maxDepth = 1` zostawia kroki najwyższego poziomu bez podscenariuszy, `maxDepth = 2` dodaje ich bezpośrednie podscenariusze, również bez własnych podscenariuszy.
+
+```sh
+curl -X POST "http://localhost:8080/api/scenarios/depth-limit?maxDepth=2" \
+  -H 'Content-Type: application/json' \
+  --data @docs/examples/dodanie-ksiazki.json
+```
+
+Odpowiedź HTTP 200 to scenariusz w tym samym formacie JSON. `maxDepth` musi być liczbą całkowitą co najmniej 1. Inne wartości, a także niepoprawny scenariusz, zwracają HTTP 400.
 
 ## Logowanie
 

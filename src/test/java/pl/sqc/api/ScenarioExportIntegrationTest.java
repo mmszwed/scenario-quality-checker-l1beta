@@ -14,6 +14,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ScenarioExportIntegrationTest {
@@ -26,8 +27,8 @@ class ScenarioExportIntegrationTest {
         HttpResponse<String> response = post(Files.readString(Path.of("docs/examples/dodanie-ksiazki.json")));
 
         assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.headers().firstValue("Content-Type")).hasValue("text/plain;charset=UTF-8");
-        assertThat(response.body()).isEqualTo("""
+        assertThat(response.headers().firstValue("Content-Type")).hasValue("application/json");
+        assertThat(exportText(response.body())).isEqualTo("""
                 Tytuł: Dodanie książki
                 Aktorzy: Bibliotekarz
                 Aktor systemowy: System
@@ -55,7 +56,7 @@ class ScenarioExportIntegrationTest {
                 """);
 
         assertThat(response.statusCode()).isEqualTo(200);
-        assertThat(response.body()).isEqualTo("""
+        assertThat(exportText(response.body())).isEqualTo("""
                 Tytuł: Pusty scenariusz
                 Aktorzy:
                 Aktor systemowy: System
@@ -75,6 +76,11 @@ class ScenarioExportIntegrationTest {
     })
     void returnsBadRequestForInvalidInput(String body) throws IOException, InterruptedException {
         assertThat(post(body).statusCode()).isEqualTo(400);
+    }
+
+    /** Odczytuje pole {@code text} z odpowiedzi JSON eksportu. */
+    private static String exportText(String json) {
+        return JsonMapper.builder().build().readTree(json).path("text").asString();
     }
 
     private HttpResponse<String> post(String body) throws IOException, InterruptedException {
