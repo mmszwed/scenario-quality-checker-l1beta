@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 — Retrospektywa Sprintu 1
+
+- Task 25 — Mateusz Szwed omówił z zespołem współpracę, wspólne review PR-ów i uruchamianie testów. Zespół ustalił, że utrzyma te praktyki, sprawdzi pełny przepływ GUI → API → wynik przed scaleniem integracji i zbierze dowody wydania w jednym miejscu. Mateusz zapisał ustalenia, właścicieli akcji i kryteria ich zakończenia. [Retrospektywa](docs/RETRO-SPRINT-1.md) · [Issue #26](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/26)
+
 ## 2026-12-06 - Implementacja Sprintu 2
 
 - Task 19 — Michał Kaczor ujednolicił REST: eksport `POST /api/scenarios/export` zwraca JSON z polem `text` zamiast `text/plain`, a błędne `maxDepth` w `POST /api/scenarios/depth-limit` zwraca HTTP 400 z tym samym mechanizmem co analiza. GUI czyta pole `text` z eksportu. Zaktualizowano testy eksportu i README (eksport oraz nowa sekcja ograniczania głębokości). [Issue #20](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/20)
