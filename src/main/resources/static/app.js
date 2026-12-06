@@ -171,8 +171,8 @@
   $("export").addEventListener("click", () =>
     run("Eksportuję…", async () => {
       const scenario = readScenario();
-      const text = await callApi("/api/scenarios/export", scenario, false);
-      showOutput("export-output", text);
+      const result = await callApi("/api/scenarios/export", scenario, true);
+      showOutput("export-output", result.text);
       $("copy-export").disabled = false;
     }),
   );

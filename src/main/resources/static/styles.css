@@ -307,7 +307,7 @@ input[type="number"] {
 @media (min-width: 900px) {
   .layout {
     grid-template-columns: 1fr 1fr;
-    align-items: start;
+    align-items: stretch;
   }
 
   .panel {
@@ -316,6 +316,7 @@ input[type="number"] {
   }
 
   .editor textarea {
+    flex: 1 1 auto;
     min-height: 60vh;
   }
 

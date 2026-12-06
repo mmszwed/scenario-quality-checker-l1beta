@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 - Implementacja Sprintu 2
+
+- Task 19 — Michał Kaczor ujednolicił REST: eksport `POST /api/scenarios/export` zwraca JSON z polem `text` zamiast `text/plain`, a błędne `maxDepth` w `POST /api/scenarios/depth-limit` zwraca HTTP 400 z tym samym mechanizmem co analiza. GUI czyta pole `text` z eksportu. Zaktualizowano testy eksportu i README (eksport oraz nowa sekcja ograniczania głębokości). [Issue #20](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/20)
+
 ## 2026-12-03 - Implementacja Sprintu 2
 
 - Task 18 — Michał Kaczor dodał prosty interfejs użytkownika w `src/main/resources/static/` (HTML, CSS i JavaScript bez buildu), serwowany pod `/` z tego samego JAR-a. Ekran obsługuje wczytanie przykładu „Dodanie książki”, analizę z licznikami i listą kroków bez aktora, eksport tekstu z kopiowaniem, ograniczanie głębokości z kopiowaniem JSON oraz komunikaty o błędach bez utraty treści edytora. [Issue #19](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/19)
