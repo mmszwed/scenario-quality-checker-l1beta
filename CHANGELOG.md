@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 — Testy Sprintu 2
+
+- Task — Julia Wnukiewicz zweryfikowała testy jednostkowe i integracyjne. Projekt zawiera 10 klas testowych i 64 metody testowe. Wszystkie 88 testów zakończyły się powodzeniem. [Issue #21](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/21)
+
 ## 2026-12-06 — Retrospektywa Sprintu 1
 
 - Task 25 — Mateusz Szwed omówił z zespołem współpracę, wspólne review PR-ów i uruchamianie testów. Zespół ustalił, że utrzyma te praktyki, sprawdzi pełny przepływ GUI → API → wynik przed scaleniem integracji i zbierze dowody wydania w jednym miejscu. Mateusz zapisał ustalenia, właścicieli akcji i kryteria ich zakończenia. [Retrospektywa](docs/RETRO-SPRINT-1.md) · [Issue #26](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/26)
