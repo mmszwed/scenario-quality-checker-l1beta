@@ -12,16 +12,39 @@ import pl.sqc.model.Scenario;
 import pl.sqc.service.ScenarioDepthLimiter;
 import tools.jackson.databind.JsonNode;
 
+/**
+ * Endpoint REST do ograniczania głębokości scenariusza:
+ * {@code POST /api/scenarios/depth-limit?maxDepth=N}.
+ *
+ * <p>Przyjmuje scenariusz w tym samym formacie JSON co analiza i zwraca go
+ * przyciętego do {@code N} poziomów. Niepoprawne dane kończą się odpowiedzią HTTP 400.
+ */
 @RestController
 @RequestMapping("/api/scenarios")
 public class ScenarioDepthController {
 
+    /** Usługa przycinająca scenariusz do podanej głębokości. */
     private final ScenarioDepthLimiter depthLimiter;
 
+    /**
+     * Tworzy kontroler z usługą wstrzykiwaną przez Springa.
+     *
+     * @param depthLimiter usługa przycinająca scenariusz
+     */
     public ScenarioDepthController(ScenarioDepthLimiter depthLimiter) {
         this.depthLimiter = depthLimiter;
     }
 
+    /**
+     * Przycina scenariusz przesłany w treści żądania.
+     *
+     * @param body     scenariusz w JSON: {@code title}, {@code actors}, {@code systemActor}
+     *                 i {@code steps} z zagnieżdżonymi {@code subSteps}
+     * @param maxDepth liczba zachowanych poziomów, co najmniej 1
+     * @return odpowiedź HTTP 200 z przyciętym scenariuszem
+     * @throws ResponseStatusException z kodem 400, gdy {@code maxDepth} jest mniejsze niż 1
+     *                                 albo JSON nie opisuje poprawnego scenariusza
+     */
     @PostMapping(
             value = "/depth-limit",
             consumes = MediaType.APPLICATION_JSON_VALUE,

@@ -22,6 +22,7 @@ import pl.sqc.model.StepPath;
  */
 public final class MissingActorVisitor implements ScenarioVisitor {
 
+    /** Logger zapisujący przebieg analizy na poziomie DEBUG. */
     private static final Logger log = LoggerFactory.getLogger(MissingActorVisitor.class);
 
     /** Znalezione kroki bez aktora w kolejności odwiedzania. */

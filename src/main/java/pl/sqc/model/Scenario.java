@@ -34,6 +34,7 @@ public record Scenario(String title, List<String> actors, String systemActor, Li
      * w kolejności występowania, schodząc w głąb podscenariuszy.
      *
      * @param visitor odwiedzający analizujący scenariusz
+     * @throws NullPointerException gdy {@code visitor} to {@code null}
      */
     public void accept(ScenarioVisitor visitor) {
         Objects.requireNonNull(visitor, "visitor");

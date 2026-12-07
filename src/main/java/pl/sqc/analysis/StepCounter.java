@@ -12,6 +12,7 @@ import pl.sqc.model.StepPath;
  */
 public final class StepCounter implements ScenarioVisitor {
 
+    /** Logger zapisujący przebieg analizy na poziomie DEBUG. */
     private static final Logger log = LoggerFactory.getLogger(StepCounter.class);
 
     /** Liczba odwiedzonych kroków. */
