@@ -2,6 +2,8 @@
 
 ## 2026-12-07 - Testy z mockami i Javadoc Sprintu 2
 
+- Patryk Czupak dodał dokumenty na finalne oddanie: [testy](docs/TESTY.md), [testy z mockami](docs/MOCKITO.md) i [Javadoc](docs/JAVADOC.md). [PR #54](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/54)
+
 - Task 21 - Patryk Czupak dodał 14 testów z mockami (JUnit 5 i Mockito) w 5 klasach `*MockTest`, obejmujących analizę, eksport i ograniczanie głębokości: poprawne wyniki, puste wyniki i błędy zależności. Metody statyczne są mockowane przez `mockStatic`. [Issue #22](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/22), [PR #53](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/53)
 
 - Task 22 - Patryk Czupak uzupełnił Javadoc dla 7 typów: `Scenario`, `Step`, `ScenarioVisitor`, `StepCounter`, `MissingActorVisitor`, `ScenarioDepthLimiter` i `ScenarioDepthController`. Dokumentacja generuje się w fazie `package` i jest dostępna w CI jako artefakt `javadoc`. [Issue #23](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/23), [PR #54](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/54)
