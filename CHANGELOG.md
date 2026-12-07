@@ -2,7 +2,7 @@
 
 ## 2026-12-06 — Testy Sprintu 2
 
-- Task — Julia Wnukiewicz zweryfikowała testy jednostkowe i integracyjne. Projekt zawiera 10 klas testowych i 64 metody testowe. Wszystkie 88 testów zakończyły się powodzeniem. [Issue #21](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/21)
+- Task — Julia Wnukiewicz zweryfikowała testy jednostkowe i integracyjne. Projekt zawiera 11 klas testowych i 64 metody testowe, w tym 48 metod testów jednostkowych w 7 klasach. Wszystkie 88 przypadków testowych zakończyły się powodzeniem. [Issue #21](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/21)
 
 ## 2026-12-06 — Retrospektywa Sprintu 1
 
