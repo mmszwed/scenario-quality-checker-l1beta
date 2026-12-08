@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — Weryfikacja CI Sprintu 2
+
+- Task 24 — Julia Wnukiewicz zaktualizowała `java-ci.yml`. Pipeline wykonuje kompilację, testy, pakowanie aplikacji i generowanie Javadoc. Dodano publikowanie artefaktów: JAR, Javadoc i raportów testowych. Lokalnie zweryfikowano działanie aplikacji z JAR-a, GUI, analiz scenariuszy i logowania SLF4J. Wszystkie testy zakończyły się powodzeniem. [Issue #25](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/25)
+
 ## 2026-12-08 - Dokumentacja Sprintu 2
 
 - Task 23 — Michał Kaczor zaktualizował diagram klas `docs/uml/class-diagram.mmd` i PNG do końcowej aplikacji: eksport, ograniczanie głębokości, `ExportResponse`, kontrolery REST i wzorzec Visitor z czterema implementacjami. [Issue #24](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/24)
