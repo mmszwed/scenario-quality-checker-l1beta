@@ -5,8 +5,24 @@ import pl.sqc.model.Step;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Usługa ograniczająca głębokość zagnieżdżenia scenariusza.
+ *
+ * <p>Kroki główne mają poziom 1. Kroki poniżej podanego poziomu są pomijane.
+ * Przekazany scenariusz nie jest zmieniany, usługa buduje nowy. Usługa nie ma stanu.
+ */
 @Service
 public class ScenarioDepthLimiter {
+    /**
+     * Zwraca kopię scenariusza przyciętą do podanej liczby poziomów.
+     * Tytuł, aktorzy i aktor systemowy pozostają bez zmian.
+     *
+     * @param scenario scenariusz do przycięcia
+     * @param maxDepth liczba zachowanych poziomów, co najmniej 1; wartość 1 zostawia tylko kroki główne
+     * @return nowy scenariusz z krokami do poziomu {@code maxDepth} włącznie
+     * @throws NullPointerException     gdy {@code scenario} to {@code null}
+     * @throws IllegalArgumentException gdy {@code maxDepth} jest mniejsze niż 1
+     */
     public Scenario limitDepth(Scenario scenario, int maxDepth) {
         Objects.requireNonNull(scenario, "scenario");
 
@@ -28,6 +44,14 @@ public class ScenarioDepthLimiter {
         );
     }
 
+    /**
+     * Kopiuje krok razem z podscenariuszem do poziomu {@code maxDepth}.
+     *
+     * @param step         kopiowany krok
+     * @param currentDepth poziom kopiowanego kroku, 1 dla kroków głównych
+     * @param maxDepth     ostatni zachowywany poziom
+     * @return kopia kroku; bez kroków podrzędnych, gdy osiągnięto {@code maxDepth}
+     */
     private Step copyStep(Step step, int currentDepth, int maxDepth) {
         if (currentDepth >= maxDepth) {
             return new Step(step.text());
