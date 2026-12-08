@@ -5,6 +5,7 @@ config:
   fontFamily: '''Source Code Pro Variable'', monospace'
 ---
 classDiagram
+    %% Model scenariusza
     class Scenario {
         <<record>>
         String title
@@ -17,7 +18,6 @@ classDiagram
         <<record>>
         String text
         List~Step~ subSteps
-        +Step(String text)
         +hasSubSteps() boolean
     }
     class StepPath {
@@ -26,38 +26,37 @@ classDiagram
         +root() StepPath$
         +child(int index) StepPath
         +depth() int
-        +toString() String
     }
+
+    %% Wzorzec Visitor
     class ScenarioVisitor {
         <<interface>>
         +visitScenario(Scenario scenario) void
         +visitStep(Step step, StepPath path) void
     }
     class StepCounter {
-        -int count
         +countSteps(Scenario scenario) int$
-        +visitStep(Step step, StepPath path) void
     }
     class KeywordStepCounter {
-        -int count
         +countKeywordSteps(Scenario scenario) int$
-        +visitStep(Step step, StepPath path) void
     }
     class MissingActorVisitor {
-        -List~MissingActorStep~ missingSteps
-        -Set~String~ actors
         +findMissingActorSteps(Scenario scenario) List~MissingActorStep~$
-        +visitScenario(Scenario scenario) void
-        +visitStep(Step step, StepPath path) void
-        -startsWithActor(String text, String actor) boolean
     }
-    class ScenarioAnalysisController {
-        -ScenarioAnalyzer analyzer
-        +ScenarioAnalysisController(ScenarioAnalyzer analyzer)
-        +analyze(JsonNode body) AnalysisResult
+    class NumberedTextExporter {
+        +export(Scenario scenario) String$
     }
+    class StepKeywords {
+        +startsWithKeyword(String text) boolean$
+        +stripKeyword(String text) String$
+    }
+
+    %% Analiza i ograniczanie głębokości
     class ScenarioAnalyzer {
         +analyze(Scenario scenario) AnalysisResult
+    }
+    class ScenarioDepthLimiter {
+        +limitDepth(Scenario scenario, int maxDepth) Scenario
     }
     class AnalysisResult {
         <<record>>
@@ -70,45 +69,54 @@ classDiagram
         String path
         String text
     }
-    class ScenarioRequestMapper {
-        -ScenarioRequestMapper()
-        ~toScenario(JsonNode body) Scenario$
-        -toStep(JsonNode node) Step$
-        -text(JsonNode node, String field) String$
-        -list(JsonNode node, String field, Function mapper) List$
-        -invalid(String message) ResponseStatusException$
-    }
-    class StepKeywords {
-        +startsWithKeyword(String text) boolean$
-        +stripKeyword(String text) String$
+    class ExportResponse {
+        <<record>>
+        String text
     }
 
+    %% Warstwa REST
+    class ScenarioRequestMapper {
+        ~toScenario(JsonNode body) Scenario$
+    }
+    class ScenarioAnalysisController {
+        +analyze(JsonNode body) AnalysisResult
+    }
+    class ScenarioExportController {
+        +export(JsonNode body) ExportResponse
+    }
+    class ScenarioDepthController {
+        +limitDepth(JsonNode body, int maxDepth) Scenario
+    }
+
+    %% Relacje modelu
     Scenario "1" *-- "0..*" Step : steps
     Step "1" *-- "0..*" Step : subSteps
+    AnalysisResult "1" *-- "0..*" MissingActorStep : missingActorSteps
 
+    %% Visitor
     Scenario ..> ScenarioVisitor : accept
-    Step ..> ScenarioVisitor : visitStep
-    Step ..> StepPath : numeracja
     ScenarioVisitor ..> StepPath : położenie kroku
-
     ScenarioVisitor <|.. StepCounter
     ScenarioVisitor <|.. KeywordStepCounter
     ScenarioVisitor <|.. MissingActorVisitor
+    ScenarioVisitor <|.. NumberedTextExporter
+    KeywordStepCounter ..> StepKeywords : sprawdza słowa kluczowe
+    MissingActorVisitor ..> StepKeywords : usuwa słowa kluczowe
 
-    ScenarioAnalysisController ..> ScenarioAnalyzer : używa
-    ScenarioAnalysisController ..> ScenarioRequestMapper : mapuje JSON
-    ScenarioAnalysisController ..> AnalysisResult : zwraca
-
-    ScenarioRequestMapper ..> Scenario : tworzy
-    ScenarioRequestMapper ..> Step : tworzy
-
-    ScenarioAnalyzer ..> Scenario : analizuje
+    %% Analiza
     ScenarioAnalyzer ..> StepCounter : liczy kroki
     ScenarioAnalyzer ..> KeywordStepCounter : liczy słowa kluczowe
     ScenarioAnalyzer ..> MissingActorVisitor : wykrywa brak aktora
     ScenarioAnalyzer ..> AnalysisResult : tworzy
+    ScenarioDepthLimiter ..> Scenario : tworzy przyciętą kopię
 
-    AnalysisResult "1" *-- "0..*" MissingActorStep : missingActorSteps
-
-    KeywordStepCounter ..> StepKeywords : sprawdza słowa kluczowe
-    MissingActorVisitor ..> StepKeywords : usuwa słowa kluczowe
+    %% REST
+    ScenarioRequestMapper ..> Scenario : tworzy
+    ScenarioRequestMapper ..> Step : tworzy
+    ScenarioAnalysisController ..> ScenarioRequestMapper : mapuje JSON
+    ScenarioAnalysisController ..> ScenarioAnalyzer : używa
+    ScenarioExportController ..> ScenarioRequestMapper : mapuje JSON
+    ScenarioExportController ..> NumberedTextExporter : eksportuje
+    ScenarioExportController ..> ExportResponse : zwraca
+    ScenarioDepthController ..> ScenarioRequestMapper : mapuje JSON
+    ScenarioDepthController ..> ScenarioDepthLimiter : przycina
