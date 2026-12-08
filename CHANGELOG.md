@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 - Dokumentacja Sprintu 2
+
+- Task 23 — Michał Kaczor zaktualizował diagram klas `docs/uml/class-diagram.mmd` i PNG do końcowej aplikacji: eksport, ograniczanie głębokości, `ExportResponse`, kontrolery REST i wzorzec Visitor z czterema implementacjami. [Issue #24](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/24)
+
 ## 2026-12-07 - Testy z mockami i Javadoc Sprintu 2
 
 - Patryk Czupak dodał dokumenty na finalne oddanie: [testy](docs/TESTY.md), [testy z mockami](docs/MOCKITO.md) i [Javadoc](docs/JAVADOC.md). [PR #54](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/54)
