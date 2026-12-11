@@ -1,0 +1,34 @@
+[
+  {
+    "case": "analiza trzech poziomów i brakujących aktorów",
+    "ok": true
+  },
+  {
+    "case": "eksport z numeracją",
+    "ok": true
+  },
+  {
+    "case": "ograniczenie głębokości do 2",
+    "ok": true
+  },
+  {
+    "case": "pusty scenariusz",
+    "ok": true
+  },
+  {
+    "case": "IF / ELSE / FOR EACH",
+    "ok": true
+  },
+  {
+    "case": "błędny JSON — komunikat lokalny",
+    "ok": true
+  },
+  {
+    "case": "błędne dane — HTTP 400",
+    "ok": true
+  },
+  {
+    "case": "błędna głębokość — komunikat",
+    "ok": true
+  }
+]

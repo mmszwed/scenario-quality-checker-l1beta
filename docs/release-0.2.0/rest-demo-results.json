@@ -1,0 +1,159 @@
+[
+  {
+    "case": "health",
+    "status": 200,
+    "result": {
+      "status": "UP"
+    }
+  },
+  {
+    "case": "empty",
+    "status": 200,
+    "result": {
+      "stepCount": 0,
+      "keywordStepCount": 0,
+      "missingActorSteps": []
+    }
+  },
+  {
+    "case": "three-level analysis and missing actors",
+    "status": 200,
+    "result": {
+      "stepCount": 13,
+      "keywordStepCount": 2,
+      "missingActorSteps": [
+        {
+          "path": "2.",
+          "text": "Wyświetla się formularz."
+        },
+        {
+          "path": "4.3.",
+          "text": "FOR EACH egzemplarz:"
+        }
+      ]
+    }
+  },
+  {
+    "case": "IF ELSE FOR EACH",
+    "status": 200,
+    "result": {
+      "stepCount": 3,
+      "keywordStepCount": 3,
+      "missingActorSteps": []
+    }
+  },
+  {
+    "case": "numbered export",
+    "status": 200,
+    "result": {
+      "text": "Tytuł: Dodanie książki\nAktorzy: Bibliotekarz\nAktor systemowy: System\n\n1. Bibliotekarz wybiera opcje dodania nowej pozycji książkowej\n2. Wyświetla się formularz.\n3. Bibliotekarz podaje dane książki.\n4. IF: Bibliotekarz pragnie dodać egzemplarze książki\n  4.1. Bibliotekarz wybiera opcję definiowania egzemplarzy\n  4.2. System prezentuje zdefiniowane egzemplarze\n  4.3. FOR EACH egzemplarz:\n    4.3.1. Bibliotekarz wybiera opcję dodania egzemplarza\n    4.3.2. System prosi o podanie danych egzemplarza\n    4.3.3. Bibliotekarz podaje dane egzemplarza i zatwierdza.\n    4.3.4. System informuje o poprawnym dodaniu egzemplarza i prezentuje zaktualizowaną listę egzemplarzy.\n5. Bibliotekarz zatwierdza dodanie książki.\n6. System informuje o poprawnym dodaniu książki.\n"
+    }
+  },
+  {
+    "case": "empty export",
+    "status": 200,
+    "result": {
+      "text": "Tytuł: Pusty scenariusz\nAktorzy:\nAktor systemowy: System\n"
+    }
+  },
+  {
+    "case": "depth limit 2",
+    "status": 200,
+    "result": {
+      "title": "Dodanie książki",
+      "actors": [
+        "Bibliotekarz"
+      ],
+      "systemActor": "System",
+      "steps": [
+        {
+          "text": "Bibliotekarz wybiera opcje dodania nowej pozycji książkowej",
+          "subSteps": []
+        },
+        {
+          "text": "Wyświetla się formularz.",
+          "subSteps": []
+        },
+        {
+          "text": "Bibliotekarz podaje dane książki.",
+          "subSteps": []
+        },
+        {
+          "text": "IF: Bibliotekarz pragnie dodać egzemplarze książki",
+          "subSteps": [
+            {
+              "text": "Bibliotekarz wybiera opcję definiowania egzemplarzy",
+              "subSteps": []
+            },
+            {
+              "text": "System prezentuje zdefiniowane egzemplarze",
+              "subSteps": []
+            },
+            {
+              "text": "FOR EACH egzemplarz:",
+              "subSteps": []
+            }
+          ]
+        },
+        {
+          "text": "Bibliotekarz zatwierdza dodanie książki.",
+          "subSteps": []
+        },
+        {
+          "text": "System informuje o poprawnym dodaniu książki.",
+          "subSteps": []
+        }
+      ]
+    }
+  },
+  {
+    "case": "invalid depth",
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-11T14:17:16.250Z",
+      "status": 400,
+      "error": "Bad Request",
+      "path": "/api/scenarios/depth-limit"
+    }
+  },
+  {
+    "case": "invalid input analyze",
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-11T14:17:16.252Z",
+      "status": 400,
+      "error": "Bad Request",
+      "path": "/api/scenarios/analyze"
+    }
+  },
+  {
+    "case": "invalid input export",
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-11T14:17:16.253Z",
+      "status": 400,
+      "error": "Bad Request",
+      "path": "/api/scenarios/export"
+    }
+  },
+  {
+    "case": "invalid input depth-limit?maxDepth=1",
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-11T14:17:16.255Z",
+      "status": 400,
+      "error": "Bad Request",
+      "path": "/api/scenarios/depth-limit"
+    }
+  },
+  {
+    "case": "malformed JSON",
+    "status": 400,
+    "result": {
+      "timestamp": "2026-12-11T14:17:16.257Z",
+      "status": 400,
+      "error": "Bad Request",
+      "path": "/api/scenarios/analyze"
+    }
+  }
+]

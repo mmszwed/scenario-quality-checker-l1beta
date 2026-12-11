@@ -2,7 +2,7 @@
 
 Narzędzie do analizy scenariuszy wymagań funkcjonalnych. Analityk opisuje wymagania scenariuszem, a aplikacja zlicza kroki, wskazuje kroki ze słowami kluczowymi i kroki, w których brakuje aktora. Wyniki są dostępne przez REST API, więc można je zintegrować z innymi narzędziami. Projekt zespołowy, zespół: 4 osoby.
 
-Sprint 1 dostarcza REST API z trzema analizami: liczbą kroków, liczbą kroków ze słowami kluczowymi i wykrywaniem kroków bez aktora.
+Wersja `0.2.0` zachowuje trzy analizy Sprintu 1 i dodaje GUI, eksport tekstu z numeracją oraz ograniczanie głębokości scenariusza. [Wydanie 0.2.0](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases/tag/0.2.0) · [Raport weryfikacji](docs/RELEASE-0.2.0.md) · [Demo Sprintu 2](docs/demo-sprint-2.md)
 
 **Linki:** [Zadania i kryteria odbioru Sprintu 1](docs/SPRINT-1.md) · [Plan Sprintu 2](docs/SPRINT-2.md) · [Tablica projektu](https://github.com/users/mmszwed/projects/4/views/1) · [Historia zmian](CHANGELOG.md) · [GitHub Actions (CI)](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/workflows/java-ci.yml)
 
@@ -17,7 +17,7 @@ Sprint 1 dostarcza REST API z trzema analizami: liczbą kroków, liczbą kroków
 mvn clean verify
 ```
 
-Polecenie uruchamia testy i buduje wykonywalny JAR w `target/scenario-quality-checker-0.1.0.jar`. Samo uruchomienie testów: `mvn test`.
+Polecenie uruchamia testy i buduje wykonywalny JAR w `target/scenario-quality-checker-0.2.0.jar`. Samo uruchomienie testów: `mvn test`.
 
 ## Uruchomienie
 
@@ -28,7 +28,7 @@ mvn spring-boot:run
 albo zbudowanym JAR-em:
 
 ```sh
-java -jar target/scenario-quality-checker-0.1.0.jar
+java -jar target/scenario-quality-checker-0.2.0.jar
 ```
 
 Aplikacja nasłuchuje na porcie `8080`. Sprawdzenie, czy działa:
@@ -40,6 +40,19 @@ curl http://localhost:8080/api/health
 Oczekiwana odpowiedź: `{"status":"UP"}`.
 
 Gotowy przebieg prezentacji znajdziesz w [instrukcji demo Sprintu 1](docs/demo-sprint-1.md).
+
+## GUI i endpointy
+
+Po uruchomieniu JAR-a otwórz **http://localhost:8080/**. GUI i API działają w tej samej aplikacji — nie trzeba uruchamiać osobnego frontendu. Kliknij **Wczytaj przykład**, następnie **Analizuj**, **Eksportuj tekst** lub ustaw maksymalną głębokość i kliknij **Ogranicz głębokość**. Możesz też wkleić własny scenariusz JSON.
+
+| Metoda | Endpoint | Wynik |
+|---|---|---|
+| GET | `/api/health` | Stan aplikacji: `{"status":"UP"}` |
+| POST | `/api/scenarios/analyze` | Liczba kroków, słowa kluczowe i kroki bez aktora |
+| POST | `/api/scenarios/export` | JSON z polem `text`, zawierającym tekst z numeracją |
+| POST | `/api/scenarios/depth-limit?maxDepth=N` | Kopia scenariusza ograniczona do poziomu N, N ≥ 1 |
+
+Żądania POST przyjmują `Content-Type: application/json`. Niepoprawny scenariusz i błędny `maxDepth` dają HTTP 400. [Dane przykładowe](docs/examples/dodanie-ksiazki.json) i [pełny przebieg demo](docs/demo-sprint-2.md).
 
 ## Publikacja wydania
 
@@ -204,13 +217,13 @@ mvn spring-boot:run -Dspring-boot.run.arguments=--logging.level.pl.sqc=DEBUG
 albo dla gotowego JAR-a:
 
 ```sh
-java -jar target/scenario-quality-checker-0.1.0.jar --logging.level.pl.sqc=DEBUG
+java -jar target/scenario-quality-checker-0.2.0.jar --logging.level.pl.sqc=DEBUG
 ```
 
 ## Dokumentacja i CI
 
 - **Javadoc:** generuje się podczas `mvn package` w `target/reports/apidocs` (start: `index.html`). W CI jest dostępny jako artefakt `javadoc`.
-- **CI:** workflow [Java CI](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/workflows/java-ci.yml) uruchamia się po `push` i `pull_request`. Buduje projekt, uruchamia testy i publikuje wykonywalny JAR jako artefakt.
+- **CI:** workflow [Java CI](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/workflows/java-ci.yml) uruchamia się po `push` i `pull_request`. Buduje projekt, uruchamia testy oraz publikuje JAR, Javadoc i raporty Surefire jako artefakty (przechowywane 7 dni). Wydanie `0.2.0` udostępnia także trwałe paczki Javadoc i raportów w Releases.
 - **Diagram klas UML** przedstawia strukturę klas projektu oraz zastosowanie wzorca Visitor:
 
 ![Diagram UML](docs/uml/class-diagram.png)
