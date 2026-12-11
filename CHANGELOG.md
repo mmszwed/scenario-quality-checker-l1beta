@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — Monitorowanie akcji retrospektywy
+
+- Task 26 — Mateusz Szwed powiązał dwie akcje retrospektywy z istniejącymi zadaniami Sprintu 2, zweryfikował właścicieli i zapisał status na dzień kontroli. Rejestr zawiera dowody wykonania sprawdzenia GUI/API oraz brakujące elementy zebrania dowodów wydania `0.2.0`; nie deklaruje zakończenia otwartego zadania wydania. [Rejestr](docs/RETRO-ACTIONS-SPRINT-2.md) · [Issue #27](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/27)
+
 ## 2026-12-08 — Weryfikacja CI Sprintu 2
 
 - Task 24 — Julia Wnukiewicz zaktualizowała `java-ci.yml`. Pipeline wykonuje kompilację, testy, pakowanie aplikacji i generowanie Javadoc. Dodano publikowanie artefaktów: JAR, Javadoc i raportów testowych. Lokalnie zweryfikowano działanie aplikacji z JAR-a, GUI, analiz scenariuszy i logowania SLF4J. Wszystkie testy zakończyły się powodzeniem. [Issue #25](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/25)
