@@ -4,7 +4,7 @@
 
 ## Zakres
 
-Zachowano trzy analizy i Visitor ze Sprintu 1. Sprint 2 dostarcza eksport z numeracją, ograniczanie głębokości, GUI z integracją REST, testy, mocki, Javadoc, zaktualizowany UML oraz rejestr akcji retrospektywy. Wersja w `pom.xml`: **0.2.0**. Finalny tag ma wskazywać scalony commit z zielonym Java CI; dokładny commit i przebiegi publikacji są zapisywane w #29, bez zgadywania ich numerów przed wydaniem.
+Zachowano trzy analizy i Visitor ze Sprintu 1. Sprint 2 dostarcza eksport z numeracją, ograniczanie głębokości, GUI z integracją REST, testy, mocki, Javadoc, zaktualizowany UML oraz rejestr akcji retrospektywy. Wersja w `pom.xml`: **0.2.0**. Tag wskazuje scalony commit `8bdf16d181df38d79f3e3585fcda4bd89630352c`, zgodny z wersją POM. [Java CI](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/runs/48802189408) i [workflow Release](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/runs/48802700000) dla tego commita zakończyły się sukcesem. Wydanie zawiera JAR oraz trwałe ZIP-y Javadoc i raportów Surefire z tego CI.
 
 ## Build i testy kandydata — 11 grudnia 2026
 
@@ -20,6 +20,8 @@ Zachowano trzy analizy i Visitor ze Sprintu 1. Sprint 2 dostarcza eksport z nume
 | SLF4J | Podczas demo wystąpiły komunikaty INFO i DEBUG | Start/koniec analizy, liczniki, brakujący aktorzy, odrzucenie danych. |
 
 Raporty i Javadoc z CI dla wydawanego commita są dostępne przez odnośnik w #29. Kopie ZIP w Releases utrwalają te wyniki niezależnie od 7-dniowej retencji artefaktów CI.
+
+Po publikacji pobrano JAR ponownie: SHA-256 `7e4235be254ef021516dae7947b9f5af6ce221d5781a4c673347b66110913b5b` zgadza się z metadanymi GitHuba. Pobrana aplikacja uruchomiła się, a `/api/health` zwrócił `UP`; proces po sprawdzeniu zamknięto.
 
 ## Demo rzeczywiście wykonane na JAR-ze 0.2.0
 
@@ -47,4 +49,4 @@ Mateusz przekazał, że zakres został zaakceptowany i zespół ma osiągnąć m
 
 ## Akcje retrospektywy
 
-[Rejestr](RETRO-ACTIONS-SPRINT-2.md) dokumentuje A1 (pełny przepływ GUI/API) i A2 (dowody wydania w jednym miejscu). Wynik publikacji, demo i dostęp prowadzącego są zbierane w #29; po opublikowaniu wydania aktualizujemy status A2 w #27. [Retrospektywa Sprintu 1](RETRO-SPRINT-1.md)
+[Rejestr](RETRO-ACTIONS-SPRINT-2.md) dokumentuje A1 (pełny przepływ GUI/API) i A2 (dowody wydania w jednym miejscu). Wynik publikacji, demo i dostęp prowadzącego są zbierane w #29; po publikacji A2 oznaczono jako wykonaną, z odnośnikami w #27 i #29. [Retrospektywa Sprintu 1](RETRO-SPRINT-1.md)
