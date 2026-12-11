@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.2.0 — Sprint 2, przygotowanie wydania 2026-12-11
+## 0.2.0 — Sprint 2, 2026-12-11
 
 - Zachowano trzy analizy scenariuszy i wzorzec Visitor ze Sprintu 1; dodano eksport tekstu z numeracją oraz ograniczanie głębokości bez zmiany oryginału.
 - Udostępniono GUI w aplikacji Spring Boot i ujednolicono jego kontrakty REST, w tym eksport JSON oraz odpowiedzi HTTP 400.
 - Uzupełniono testy z mockami, Javadoc 7 typów, UML i publikowanie trzech artefaktów CI; zestaw ma 102 przechodzące przypadki testowe.
+- Opublikowano [wydanie 0.2.0](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases/tag/0.2.0) z JAR-em, dokumentacją Javadoc i raportami testów; tag i zielone CI odpowiadają commitowi `8bdf16d`.
 - Task 28 — przygotowano JAR 0.2.0, README i demo Sprintu 2. Na gotowym JAR-ze wykonano 12 sprawdzeń REST i 8 GUI, zapisano wyniki i zrzut ekranu. [Raport](docs/RELEASE-0.2.0.md) · [Issue #29](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29)
 
 ## 2026-12-11 — Monitorowanie akcji retrospektywy

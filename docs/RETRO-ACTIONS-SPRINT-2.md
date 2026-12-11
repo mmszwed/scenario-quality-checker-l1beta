@@ -9,7 +9,7 @@ Obie akcje mają istniejące, osobne zadania w [milestone Sprint 2](https://gith
 | Akcja z retrospektywy | Zadanie i właściciel | Termin z retrospektywy | Status na 11 grudnia | Wynik / przyczyna niewykonania |
 |---|---|---|---|---|
 | A1. Sprawdzić pełny przepływ GUI → API → wynik | [#20 — integracja REST i GUI](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/20), Michał Kaczor (`MKaczor24`) | Przed mergem integracji | **Wykonana**, #20 zamknięte | PR #50 ma review zatwierdzone przed scaleniem, potwierdzające eksport i ograniczanie głębokości. Recenzent `mmszwed` uzupełnił 11 grudnia potwierdzenie, że sprawdził również analizę scenariusza przez GUI i wyświetlenie jej wyników. Szczegóły dowodów poniżej. |
-| A2. Zebrać dowody wydania w jednym miejscu | [#29 — wydanie 0.2.0 i demo](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29), Mateusz Szwed (`mmszwed`) | Przed zamknięciem wydania `0.2.0` | **W toku**, #29 otwarte | Nie opublikowano jeszcze wydania `0.2.0`. Issue #29 nie zawiera wyniku końcowego demo ani potwierdzenia dostępu prowadzącego. Istniejące CI i artefakty są dowodem technicznym, ale nie zastępują tych potwierdzeń. |
+| A2. Zebrać dowody wydania w jednym miejscu | [#29 — wydanie 0.2.0 i demo](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29), Mateusz Szwed (`mmszwed`) | Przed zamknięciem wydania `0.2.0` | **Wykonana technicznie**, #29 pozostaje otwarte na odbiór | Wydanie `0.2.0` opublikowano z JAR-em, Javadoc i raportami; CI i tag wskazują ten sam commit. Demo GUI/REST wykonano, a dostęp prowadzącego potwierdzono. Odnośniki i brak dokładnej sumy BV zapisano w #29. |
 
 ## Dowody A1 — pełny przepływ GUI / API
 
@@ -18,29 +18,21 @@ Obie akcje mają istniejące, osobne zadania w [milestone Sprint 2](https://gith
 - **Uzupełnienie z 11 grudnia:** Mateusz Szwed potwierdził przy aktualizacji tego rejestru, że podczas sprawdzania GUI uruchamiał także analizę scenariusza i sprawdzał wyświetlenie wyników. To dodatkowe potwierdzenie recenzenta; nie jest cytatem z pierwotnego review i nie zmienia jego historii.
 - Zadanie #20 jest zamknięte, przypisane do `MKaczor24` i umieszczone w milestone Sprint 2. Brak zgłoszonej blokady tej akcji na dzień kontroli.
 
-## Dowody i brakujące elementy A2 — wydanie
+## Dowody A2 — opublikowane wydanie
 
-Na dzień kontroli GitHub udostępnia tylko [wydanie 0.1.0](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases/tag/0.1.0); nie ma jeszcze wydania `0.2.0`. [Lista wydań](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases)
+- [Wydanie 0.2.0](https://github.com/mmszwed/scenario-quality-checker-l1beta/releases/tag/0.2.0) zawiera wykonywalny JAR oraz trwałe paczki `javadoc-0.2.0.zip` i `test-reports-0.2.0.zip`.
+- Tag i wersja POM są zgodne: `0.2.0`, commit `8bdf16d181df38d79f3e3585fcda4bd89630352c`. [Zielone CI tego commita](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/runs/48802189408) · [Udana publikacja](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/runs/48802700000).
+- [Raport](RELEASE-0.2.0.md) dokumentuje 102 zielone przypadki testowe, 78 metod w 16 klasach, mocki, Javadoc 7 typów i demo: 12 sprawdzeń REST oraz 8 GUI. [Zrzut GUI](release-0.2.0/gui-demo.png).
+- API GitHuba potwierdziło dostęp `drmikeman` do repozytorium; Mateusz potwierdził, że to konto prowadzącego. Wyniki w repo, Actions i Releases są dla niego dostępne.
+- [Issue #29](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29) zbiera dowody w jednym miejscu. Pozostaje otwarte na formalny wynik odbioru i dokładną sumę BV: tych informacji nie utożsamiamy z wykonaniem technicznego demo ani nie zgadujemy.
 
-Istnieją już materiały do przyszłego zebrania w #29:
-
-- [Zielone Java CI dla main, commit c5a79e8](https://github.com/mmszwed/scenario-quality-checker-l1beta/actions/runs/48167920192).
-- [PR #56](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/56) dodaje publikację JAR-a, Javadoc i raportów testów w CI. Nie jest to jeszcze wydanie `0.2.0`; artefakty CI mają ograniczony czas przechowywania.
-- Dokumentacja [testów](TESTY.md), [mocków](MOCKITO.md), [Javadoc](JAVADOC.md) i [UML](uml/class-diagram.mmd).
-
-Do zakończenia akcji właściciel #29 ma zebrać w tym issue:
-
-- [ ] link do opublikowanego wydania `0.2.0`, tag zgodny z `pom.xml` oraz JAR;
-- [ ] link do zielonego CI dokładnie dla wydawanego commita i jego raportów;
-- [ ] wynik rzeczywiście przeprowadzonego końcowego demo GUI i REST;
-- [ ] rzeczywiste potwierdzenie dostępu prowadzącego do wyników.
-
-To brakujące dowody i zależność od zadania wydania, a nie stwierdzenie awarii aplikacji. Nie deklarujemy odbioru prowadzącego ani skuteczności akcji, zanim zostaną potwierdzone. Termin akcji to zakończenie wydania; nie dodajemy nowej daty bez ustalenia zespołu.
+Kryterium A2 (zebranie dowodów wydania, demo i dostępu) jest spełnione. Potwierdzenie punktów i BV to osobny punkt odbioru #29.
 
 ## Dziennik monitorowania
 
 | Data kontroli | Sprawdzenie i wynik | Blokada / następny krok |
 |---|---|---|
 | 2026-12-11 | Zweryfikowano dwie akcje z retrospektywy, właścicieli, milestone Sprint 2, review i scalenie #50, stan #20 / #29, listę wydań oraz ostatnie przebiegi CI. Uzupełniono potwierdzenie ręcznej analizy przez GUI od `mmszwed`. A1: wykonana. A2: w toku. | A2 czeka na wydanie i dowody z #29. Przy finalizacji #29 trzeba zaktualizować ten rejestr oraz #27. |
+| 2026-12-11, po publikacji | Potwierdzono wydanie 0.2.0, zgodność tagu i POM, zielone CI oraz workflow Release, obecność trzech paczek i wyniki demo. Dostęp konta prowadzącego potwierdzony. A1 i A2: wykonane. | Dowody zebrano w #29. Formalny odbiór i dokładne BV pozostają do uzupełnienia w #29. |
 
-To zapis jednej rzeczywistej kontroli, nie deklaracja regularnego monitorowania we wcześniejszych dniach. Kolejne kontrole dopisujemy z faktyczną datą, wynikiem i źródłami. Jeżeli przy zamknięciu sprintu akcja nadal nie będzie wykonana, zapisujemy przyczynę i dalszą decyzję zamiast oznaczać ją jako ukończoną. Do tego czasu #27 pozostaje otwarte.
+To zapis rzeczywistych kontroli z 11 grudnia, nie deklaracja regularnego monitorowania we wcześniejszych dniach. Kolejne kontrole dopisujemy z faktyczną datą, wynikiem i źródłami. Jeżeli przy zamknięciu sprintu akcja nadal nie będzie wykonana, zapisujemy przyczynę i dalszą decyzję zamiast oznaczać ją jako ukończoną. Po scaleniu tej aktualizacji #27 może zostać zamknięte: obie konkretne akcje mają wynik i dowody. Nie zamyka to formalnego odbioru w #29.
