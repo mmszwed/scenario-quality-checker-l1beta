@@ -39,7 +39,7 @@ curl http://localhost:8080/api/health
 
 Oczekiwana odpowiedź: `{"status":"UP"}`.
 
-Gotowy przebieg prezentacji znajdziesz w [instrukcji demo Sprintu 1](docs/demo-sprint-1.md).
+Gotowy przebieg prezentacji wersji `0.2.0` znajdziesz w [instrukcji demo Sprintu 2](docs/demo-sprint-2.md). [Demo Sprintu 1](docs/demo-sprint-1.md) pozostaje historyczną instrukcją dla `0.1.0`.
 
 ## GUI i endpointy
 
