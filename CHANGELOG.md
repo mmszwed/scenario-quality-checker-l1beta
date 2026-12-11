@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — Sprint 2, przygotowanie wydania 2026-12-11
+
+- Zachowano trzy analizy scenariuszy i wzorzec Visitor ze Sprintu 1; dodano eksport tekstu z numeracją oraz ograniczanie głębokości bez zmiany oryginału.
+- Udostępniono GUI w aplikacji Spring Boot i ujednolicono jego kontrakty REST, w tym eksport JSON oraz odpowiedzi HTTP 400.
+- Uzupełniono testy z mockami, Javadoc 7 typów, UML i publikowanie trzech artefaktów CI; zestaw ma 102 przechodzące przypadki testowe.
+- Task 28 — przygotowano JAR 0.2.0, README i demo Sprintu 2. Na gotowym JAR-ze wykonano 12 sprawdzeń REST i 8 GUI, zapisano wyniki i zrzut ekranu. [Raport](docs/RELEASE-0.2.0.md) · [Issue #29](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29)
+
+## 2026-12-11 — Monitorowanie akcji retrospektywy
+
+- Task 26 — Mateusz Szwed powiązał dwie akcje retrospektywy z istniejącymi zadaniami Sprintu 2, zweryfikował właścicieli i zapisał status na dzień kontroli. Rejestr zawiera dowody wykonania sprawdzenia GUI/API oraz brakujące elementy zebrania dowodów wydania `0.2.0`; nie deklaruje zakończenia otwartego zadania wydania. [Rejestr](docs/RETRO-ACTIONS-SPRINT-2.md) · [Issue #27](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/27)
+
 ## 2026-12-08 — Weryfikacja CI Sprintu 2
 
 - Task 24 — Julia Wnukiewicz zaktualizowała `java-ci.yml`. Pipeline wykonuje kompilację, testy, pakowanie aplikacji i generowanie Javadoc. Dodano publikowanie artefaktów: JAR, Javadoc i raportów testowych. Lokalnie zweryfikowano działanie aplikacji z JAR-a, GUI, analiz scenariuszy i logowania SLF4J. Wszystkie testy zakończyły się powodzeniem. [Issue #25](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/25)

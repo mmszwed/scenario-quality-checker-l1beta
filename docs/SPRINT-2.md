@@ -2,9 +2,9 @@
 
 **Zespół:** 4 osoby. **Cel:** dokończyć pozostałe funkcje produktu, udostępnić GUI i oddać przetestowaną wersję `0.2.0`.
 
-**14 tasków, orientacyjnie 44 h.** Szczegóły podziału pracy po 11 h na osobę są w materiałach z planningu. Termin końcowy i akcje z retrospektywy pozostają do ustalenia.
+**14 tasków, orientacyjnie 44 h.** Szczegóły podziału pracy po 11 h na osobę są w materiałach z planningu. Uzgodnione akcje retrospektywy i bieżący stan ich wykonania zapisano w rejestrze monitorowania poniżej.
 
-[Materiały na planning 30 listopada](SPRINT-2-PLANNING.md) · [Szkic retrospektywy Sprintu 1](RETRO-SPRINT-1.md)
+[Materiały na planning 30 listopada](SPRINT-2-PLANNING.md) · [Ustalenia retrospektywy Sprintu 1](RETRO-SPRINT-1.md) · [Monitorowanie akcji retrospektywy](RETRO-ACTIONS-SPRINT-2.md)
 
 ## Funkcje i BV
 

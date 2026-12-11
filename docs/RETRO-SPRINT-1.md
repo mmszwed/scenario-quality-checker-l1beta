@@ -20,6 +20,6 @@ Wnioski i ustalenia zespołu po Sprincie 1. [Task 25](https://github.com/mmszwed
 | Sprawdzić pełny przepływ GUI → API → wynik. [Task 19](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/20) | Michał Kaczor | Przed mergem integracji | Review potwierdza działanie analizy, eksportu i ograniczania głębokości na uruchomionej aplikacji. [PR #50](https://github.com/mmszwed/scenario-quality-checker-l1beta/pull/50) |
 | Zebrać dowody wydania w jednym miejscu. [Task 28](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/29) | Mateusz Szwed | Przed zamknięciem wydania `0.2.0` | Issue ma linki do tagu, zielonego CI i JAR-a oraz wynik demo i potwierdzenie dostępu prowadzącego. |
 
-Postęp obu akcji śledzimy w [Tasku 26](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/27).
+Postęp obu akcji śledzimy w [Tasku 26](https://github.com/mmszwed/scenario-quality-checker-l1beta/issues/27) i [rejestrze monitorowania Sprintu 2](RETRO-ACTIONS-SPRINT-2.md), który zawiera statusy, dowody oraz brakujące potwierdzenia.
 
 Retrospektywę Sprintu 2 zróbcie po jego odbiorze. Sprawdźcie wtedy, które akcje wdrożono i czy ułatwiły integrację oraz wydanie `0.2.0`.
