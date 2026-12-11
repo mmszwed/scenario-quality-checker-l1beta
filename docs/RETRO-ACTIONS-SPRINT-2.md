@@ -33,7 +33,6 @@ Kryterium A2 (zebranie dowodów wydania, demo i dostępu) jest spełnione. Potwi
 | Data kontroli | Sprawdzenie i wynik | Blokada / następny krok |
 |---|---|---|
 | 2026-12-11 | Zweryfikowano dwie akcje z retrospektywy, właścicieli, milestone Sprint 2, review i scalenie #50, stan #20 / #29, listę wydań oraz ostatnie przebiegi CI. Uzupełniono potwierdzenie ręcznej analizy przez GUI od `mmszwed`. A1: wykonana. A2: w toku. | A2 czeka na wydanie i dowody z #29. Przy finalizacji #29 trzeba zaktualizować ten rejestr oraz #27. |
-
 | 2026-12-11, po publikacji | Potwierdzono wydanie 0.2.0, zgodność tagu i POM, zielone CI oraz workflow Release, obecność trzech paczek i wyniki demo. Dostęp konta prowadzącego potwierdzony. A1 i A2: wykonane. | Dowody zebrano w #29. Formalny odbiór i dokładne BV pozostają do uzupełnienia w #29. |
 
 To zapis rzeczywistych kontroli z 11 grudnia, nie deklaracja regularnego monitorowania we wcześniejszych dniach. Kolejne kontrole dopisujemy z faktyczną datą, wynikiem i źródłami. Jeżeli przy zamknięciu sprintu akcja nadal nie będzie wykonana, zapisujemy przyczynę i dalszą decyzję zamiast oznaczać ją jako ukończoną. Po scaleniu tej aktualizacji #27 może zostać zamknięte: obie konkretne akcje mają wynik i dowody. Nie zamyka to formalnego odbioru w #29.
